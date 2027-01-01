@@ -95,18 +95,6 @@ private fun colorSchemeOf(argb: IntArray): ColorScheme =
         surfaceContainerLow = Color(argb[33]),
         surfaceContainerLowest = Color(argb[34]),
         surfaceDim = Color(argb[35]),
-        primaryFixed = Color(argb[36]),
-        primaryFixedDim = Color(argb[37]),
-        onPrimaryFixed = Color(argb[38]),
-        onPrimaryFixedVariant = Color(argb[39]),
-        secondaryFixed = Color(argb[40]),
-        secondaryFixedDim = Color(argb[41]),
-        onSecondaryFixed = Color(argb[42]),
-        onSecondaryFixedVariant = Color(argb[43]),
-        tertiaryFixed = Color(argb[44]),
-        tertiaryFixedDim = Color(argb[45]),
-        onTertiaryFixed = Color(argb[46]),
-        onTertiaryFixedVariant = Color(argb[47]),
     )
 
 /** BonkiGram: #2563EB, SchemeVibrant. */
