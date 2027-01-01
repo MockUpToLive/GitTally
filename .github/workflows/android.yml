@@ -36,7 +36,9 @@ jobs:
         run: chmod +x ./gradlew
 
       - name: Build debug APK
-        run: ./gradlew :app:assembleDebug --stacktrace --no-daemon
+        run: |
+          set -o pipefail
+          ./gradlew :app:assembleDebug --stacktrace --no-daemon 2>&1 | tee build-output.log
 
       - name: Collect APK
         run: |
@@ -61,3 +63,14 @@ jobs:
             git commit -m "chore: add debug APK [skip ci]"
             git push
           fi
+
+      - name: Commit build log on failure
+        if: failure()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          mkdir -p apk
+          cp build-output.log apk/build-output.log || true
+          git add apk/build-output.log || true
+          git commit -m "chore: build log [skip ci]" || true
+          git push || true
